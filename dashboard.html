@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- 사이드바 -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Admin Panel</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active">
+                    <span class="icon">📊</span>
+                    <span>대시보드</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="icon">👥</span>
+                    <span>사용자 관리</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="icon">📁</span>
+                    <span>콘텐츠 관리</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="icon">⚙️</span>
+                    <span>설정</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- 메인 컨텐츠 -->
+        <main class="main-content">
+            <!-- 헤더 -->
+            <header class="top-header">
+                <h1>대시보드</h1>
+                <div class="user-info">
+                    <span id="username-display">관리자</span>
+                    <button id="logoutBtn" class="btn-secondary">로그아웃</button>
+                </div>
+            </header>
+
+            <!-- 대시보드 컨텐츠 -->
+            <div class="dashboard-content">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">🔒</div>
+                        <div class="stat-info">
+                            <h3>정상 트래픽</h3>
+                            <p class="stat-number">15,234</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">⚠️</div>
+                        <div class="stat-info">
+                            <h3>차단된 요청</h3>
+                            <p class="stat-number">856</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">🚨</div>
+                        <div class="stat-info">
+                            <h3>공격 시도</h3>
+                            <p class="stat-number">124</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">🛡️</div>
+                        <div class="stat-info">
+                            <h3>차단된 IP</h3>
+                            <p class="stat-number">47</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 트래픽 그래프 섹션 -->
+                <div class="content-section">
+                    <h2>🌐 실시간 트래픽 추이</h2>
+                    <div class="chart-container">
+                        <div id="trafficChart"></div>
+                    </div>
+                </div>
+
+                <!-- 공격 유형 분석 -->
+                <div class="charts-row">
+                    <div class="content-section chart-half">
+                        <h2>🎯 공격 유형 분포</h2>
+                        <div class="chart-container-small">
+                            <div id="attackTypeChart"></div>
+                        </div>
+                    </div>
+
+                    <div class="content-section chart-half">
+                        <h2>🌍 위험 지역 Top 5</h2>
+                        <div class="chart-container-small">
+                            <div id="regionChart"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h2>최근 활동</h2>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>시간</th>
+                                    <th>사용자</th>
+                                    <th>활동</th>
+                                    <th>상태</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>10:30</td>
+                                    <td>user123</td>
+                                    <td>새 게시글 작성</td>
+                                    <td><span class="badge badge-success">완료</span></td>
+                                </tr>
+                                <tr>
+                                    <td>10:15</td>
+                                    <td>user456</td>
+                                    <td>댓글 작성</td>
+                                    <td><span class="badge badge-success">완료</span></td>
+                                </tr>
+                                <tr>
+                                    <td>10:05</td>
+                                    <td>user789</td>
+                                    <td>프로필 수정</td>
+                                    <td><span class="badge badge-warning">진행중</span></td>
+                                </tr>
+                                <tr>
+                                    <td>09:50</td>
+                                    <td>user321</td>
+                                    <td>로그인 시도</td>
+                                    <td><span class="badge badge-error">실패</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

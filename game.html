@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>뱀파이어 서바이벌 클론</title>
+    <link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- 게임 UI -->
+        <div class="game-ui">
+            <div class="stats-container">
+                <div class="stat-item">
+                    <span class="stat-label">❤️ 체력:</span>
+                    <div class="health-bar">
+                        <div id="healthBar" class="health-fill"></div>
+                    </div>
+                    <span id="healthText">100/100</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">⭐ 레벨:</span>
+                    <span id="levelText">1</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">💎 경험치:</span>
+                    <div class="exp-bar">
+                        <div id="expBar" class="exp-fill"></div>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">⏱️ 시간:</span>
+                    <span id="timeText">0:00</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">💀 처치:</span>
+                    <span id="killText">0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 게임 캔버스 -->
+        <canvas id="gameCanvas"></canvas>
+
+        <!-- 시작 화면 -->
+        <div id="startScreen" class="modal">
+            <div class="modal-content">
+                <h1>🧙‍♂️ 서바이벌 게임 🧙‍♂️</h1>
+                <p>적들을 피하며 살아남으세요!</p>
+                <div class="controls-info">
+                    <h3>조작법:</h3>
+                    <p>⌨️ <strong>WASD</strong> 또는 <strong>방향키</strong>로 이동</p>
+                    <p>✨ 자동으로 가장 가까운 적 공격</p>
+                    <p>💎 경험치를 모아 레벨업!</p>
+                </div>
+                <button id="startBtn" class="game-btn">게임 시작</button>
+            </div>
+        </div>
+
+        <!-- 레벨업 화면 -->
+        <div id="levelUpScreen" class="modal hidden">
+            <div class="modal-content">
+                <h2>⭐ 레벨 업! ⭐</h2>
+                <p>업그레이드를 선택하세요</p>
+                <div id="upgradeOptions" class="upgrade-options"></div>
+            </div>
+        </div>
+
+        <!-- 게임 오버 화면 -->
+        <div id="gameOverScreen" class="modal hidden">
+            <div class="modal-content">
+                <h1>💀 게임 오버 💀</h1>
+                <p>생존 시간: <span id="finalTime">0:00</span></p>
+                <p>처치한 적: <span id="finalKills">0</span></p>
+                <p>최종 레벨: <span id="finalLevel">1</span></p>
+                <button id="restartBtn" class="game-btn">다시 시작</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/game.js"></script>
+</body>
+</html>
